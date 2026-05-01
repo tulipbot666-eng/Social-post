@@ -1,0 +1,30 @@
+services:
+  - type: worker          # Background Worker (roda contínuo, sem dormir)
+    name: viral-reactor
+    runtime: python
+    buildCommand: |
+      pip install -r requirements.txt
+      python -m playwright install chromium
+      python -m playwright install-deps chromium
+    startCommand: python main.py --schedule
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: TIKTOK_SESSION_ID
+        sync: false
+      - key: INSTAGRAM_USERNAME
+        sync: false
+      - key: INSTAGRAM_PASSWORD
+        sync: false
+      - key: REACTION_VIDEO_PATH
+        value: reaction.mp4
+      - key: OUTPUT_DIR
+        value: /tmp/output_videos
+      - key: MAX_VIDEOS_PER_RUN
+        value: "3"
+      - key: MIN_VIRALITY_SCORE
+        value: "70"
+      - key: SCHEDULE_HOURS
+        value: "6"
